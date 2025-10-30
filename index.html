@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gusto Kita 😳</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+    h1 {
+      font-size: 2.3rem;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+      margin-bottom: 50px;
+      z-index: 10;
+    }
+    .buttons {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      height: 220px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+    button {
+      font-size: 1.1rem;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+      white-space: nowrap;
+    }
+    #yesBtn {
+      background: #fff;
+      color: #e91e63;
+      font-weight: bold;
+      bottom: 0;
+      left: 60px;
+    }
+    #noBtn {
+      background: #e91e63;
+      color: #fff;
+      bottom: 0;
+      right: 60px;
+    }
+    .message {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.5s;
+      z-index: 20;
+    }
+    .gif {
+      position: absolute;
+      width: 120px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      animation: pop 0.3s ease;
+      z-index: 5;
+    }
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; visibility: hidden; }
+    }
+    @keyframes heartFloat {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+    .heart {
+      position: absolute;
+      color: #fff;
+      font-size: 22px;
+      animation: heartFloat 3s linear forwards;
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      button { font-size: 1rem; padding: 8px 16px; }
+      .gif { width: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">Gusto kita 😳</h1>
+  <div class="buttons">
+    <button id="yesBtn">Oo</button>
+    <button id="noBtn">Hindi</button>
+  </div>
+  <div class="message" id="message">Ayieee 😳 gusto mo rin ako eh 💖</div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    let noClickCount = 0;
+
+    const yesTexts = [
+      "Oo", "Sige na please 😢", "Tatapon ko ’to 😭", 
+      "Ayaw mo 😤", "Paliparin kita 😠", "Pakurot kita kay Wolverine 💢",
+      "Dali naaa 😩", "Please 🥺", "Ayieee pipindutin nya na ko 😳💞"
+    ];
+
+    const gifs = [
+      "https://media.tenor.com/bJ4k8uL8eZ4AAAAC/spongebob-pretty-please.gif",
+      "https://media.tenor.com/WeMVjVVLtHMAAAAM/cat-begging.gif",
+      "https://media.tenor.com/4mgyj0PvvU4AAAAC/cat-please-eyes.gif",
+      "https://media.tenor.com/YKzKkDq9FtsAAAAC/cat-please.gif",
+      "https://media.tenor.com/zadwCyt4QF8AAAAM/please-please-please.gif",
+      "https://media.tenor.com/Y_qU6EEx1pgAAAAM/plankton-please.gif",
+      "https://media.tenor.com/hvM-PZLjrHMAAAAM/the-boys-billy-butcher.gif",
+      "https://media.tenor.com/wE_NeEfszWcAAAAM/jerry-begging.gif"
+    ];
+
+    noBtn.addEventListener("click", () => {
+      noClickCount++;
+      yesBtn.textContent = yesTexts[Math.min(noClickCount, yesTexts.length - 1)];
+      moveNo();
+      spawnGif();
+    });
+
+    function moveNo() {
+      const maxMove = 250;
+      let randomX, randomY;
+      do {
+        randomX = (Math.random() - 0.5) * maxMove;
+        randomY = (Math.random() - 0.5) * maxMove;
+      } while (Math.abs(randomX) < 80 && Math.abs(randomY) < 50);
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    function spawnGif() {
+      const img = document.createElement("img");
+      img.src = gifs[Math.floor(Math.random() * gifs.length)];
+      img.classList.add("gif");
+      img.style.left = Math.random() * (window.innerWidth - 150) + "px";
+      img.style.top = Math.random() * (window.innerHeight - 150) + "px";
+      document.body.appendChild(img);
+    }
+
+    yesBtn.addEventListener("click", () => {
+      message.style.opacity = 1;
+      noBtn.style.animation = "fadeOut 0.5s forwards";
+
+      // tanggalin lahat ng GIFs
+      document.querySelectorAll(".gif").forEach(g => {
+        g.style.animation = "fadeOut 0.5s forwards";
+        setTimeout(() => g.remove(), 600);
+      });
+
+      spawnHearts();
+    });
+
+    function spawnHearts() {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+        heart.textContent = "💖";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
+
